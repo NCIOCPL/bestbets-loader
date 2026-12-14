@@ -1,22 +1,35 @@
+## Run locally
 
-## Steps to Run Locally
-1. Have docker installed
-1. Have [nvm](https://github.com/nvm-sh/nvm) installed.
-1. Open a command prompt
-1. `cd <REPO_ROOT>/integration-tests/docker-r4r-loader`
-1. `docker-compose up --force-recreate`
-   * This is being run without the detached (-d) option so that it can be easier to stop. You can choose however you want to run it.
-1. `cd <REPO_ROOT>`
-1. `nvm use`
-1. `npm ci`
-6. `node index.js` -- this loads the test data
-5. `cd <REPO_ROOT>/integration-tests`
-7. `./bin/karate ./features` -- This runs the tests
-   * `./bin/karate -w ./features` will watch the feature files and rerun when they are changed. So good for devving tests
+Install Docker, Java, and [nvm](https://github.com/nvm-sh/nvm). From the
+repository root:
 
-## Notes
-* [Docs for understanding how to run Karate standalone](https://github.com/intuit/karate/blob/6de466bdcf105d72450a40cf31b8adb5c043037d/karate-netty/README.md#standalone-jar)
-   * Specifically this has to do with the magic naming of the logging config which is really why I am posting this here!
-* We have docker for dev testing because ES will no longer run on higher Java versions, this is the easiest way to get it up and running.
-* You need to use the `--force-recreate` option to `docker-compose up` or run `docker-compose rm` after shutting down the cluster. If the elasticsearch container is not removed, it keeps its data, and any restarts will leave the cluster in a bad state.
+```sh
+nvm install
+nvm use
+npm ci
+docker compose -f integration-tests/docker-bestbets-loader/docker-compose.yml up -d --wait
+./integration-tests/bin/load-integration-data.sh
+cd integration-tests
+./bin/karate ./features
+```
 
+The loader uses the `integration-testing` branch of `bestbets-content`.
+The tests expect 1,991 documents: 1,737 synonyms and 254 category displays.
+Set `ELASTIC_SEARCH_HOST` for the loader and `KARATE_ESHOST` for Karate if
+Elasticsearch is not at `http://localhost:9200`.
+
+The disposable Elasticsearch 8.19.24 service disables security and listens
+on localhost only. Do not use this configuration for production. Remove the
+container and its data when finished:
+
+```sh
+docker compose -f integration-tests/docker-bestbets-loader/docker-compose.yml down -v
+```
+
+For deployment, install Node 24 and npm 11 with nvm; the loader's
+`run/bestbets-loader.sh` selects the version in `.nvmrc` before starting.
+Run it from the repository root.
+
+The elastic-tools dependency currently pins a commit on the migration branch;
+replace it with the final tested release reference after that project merges.
+Its `minIndexesToKeep` option is not implemented.

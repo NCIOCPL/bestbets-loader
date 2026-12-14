@@ -57,7 +57,7 @@ export NODE_CONFIG="                                                            
             {                                                                       \
                 \"module\": \"./lib/transformers/category-to-match-transformer\",   \
                 \"config\": {                                                       \
-                    \"eshosts\": [ \"http://localhost:9200\" ],                     \
+                    \"eshosts\": [ \"${ELASTIC_HOST}\" ],                           \
                     \"settingsPath\": \"es-mappings/settings.json\",                \
                     \"analyzer\": \"nostem\"                                        \
                 }                                                                   \
@@ -66,7 +66,7 @@ export NODE_CONFIG="                                                            
         \"loader\": {                                                               \
             \"module\": \"./lib/loaders/elastic-bestbets-loader\",                  \
             \"config\": {                                                           \
-              \"eshosts\": [ \"http://localhost:9200\" ],                           \
+              \"eshosts\": [ \"${ELASTIC_HOST}\" ],                                 \
               \"daysToKeep\": 10,                                                   \
               \"aliasName\": \"bestbets_v1\",                                       \
               \"mappingPath\": \"es-mappings/mappings.json\",                       \
