@@ -1,5 +1,3 @@
-version: "3.7"
-
 services:
     elasticsearch:
         image: docker.elastic.co/elasticsearch/elasticsearch-wolfi:8.19.24
@@ -13,9 +11,11 @@ services:
         ## Docker + MacOS == bad scene. (.NET always wants to
         ## use the hosts name, and on a mac that is actually
         ## a virtual machine, and not on the same network.)
+        # Keep the unauthenticated development cluster reachable only from the local host.
         ports:
             - "127.0.0.1:9200:9200"
             - "127.0.0.1:9300:9300"
+        # Security is disabled above, so probe its plain-HTTP endpoint and fail on HTTP errors.
         healthcheck:
             test: ["CMD-SHELL", "curl -fsS http://localhost:9200/_cluster/health >/dev/null"]
             interval: 10s
