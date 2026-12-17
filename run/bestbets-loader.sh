@@ -60,7 +60,7 @@ function email_notification
 
 
 
-nvm use
+nvm use || exit 1
 node index.js
 
 

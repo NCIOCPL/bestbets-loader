@@ -30,10 +30,10 @@ jobs:
 
     steps:
       - name: Get the code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: Set up node
-        uses:  actions/setup-node@v3
+        uses:  actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
           cache: 'npm'
@@ -51,7 +51,7 @@ jobs:
           CI: true
 
       - name: Archive test artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: test-results-${{ matrix.operating-system }}
           path: coverage
@@ -64,22 +64,23 @@ jobs:
 
     services:
       elasticsearch:
-        image: elasticsearch:7.17.5
+        image: docker.elastic.co/elasticsearch/elasticsearch-wolfi:8.19.24
         env:
             discovery.type: single-node
             ES_JAVA_OPTS: -Xms750m -Xmx750m
+            xpack.security.enabled: 'false'
         ports:
           ## NOTE: This will be exposed as a random port referenced below by job.services.elasticsearch.ports[9200]
           - 9200/tcp
-        options: --health-cmd="curl http://localhost:9200/_cluster/health" --health-interval=10s --health-timeout=5s --health-retries=10
+        options: --health-cmd="curl -fsS http://localhost:9200/_cluster/health" --health-interval=10s --health-timeout=5s --health-retries=10
 
     steps:
 
       - name: Get the code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: Set up node
-        uses:  actions/setup-node@v3
+        uses:  actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
           cache: 'npm'
@@ -147,7 +148,7 @@ jobs:
 
       - name: Upload Integration test results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: integration-test-results
           path: integration-tests/target
