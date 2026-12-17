@@ -38,9 +38,9 @@
     "agentkeepalive": "^4.6.0",
     "axios": "^1.22.0",
     "config": "^5.0.1",
-    "elastic-tools": "git+https://github.com/nciocpl/elastic-tools.git#761f80496730d3b83c0ee735dead03fe7ba6d3ad",
+    "elastic-tools": "github:nciocpl/elastic-tools.git#copilot/upgrade-elasticsearch-8-19-24",
     "html-entities": "^2.6.0",
-    "loader-pipeline": "github:nciocpl/loader-pipeline#v1.1.1",
+    "loader-pipeline": "github:nciocpl/loader-pipeline#copilot/update-dependencies",
     "p-limit": "^3.1.0",
     "parse-github-repo-url": "^1.4.1",
     "winston": "^3.19.0",
@@ -51,6 +51,6 @@
     "@types/node": "^24.19.5",
     "jest": "^30.5.2",
     "nock": "^14.0.17",
-    "winston-null-transport": "github:NCIOCPL/winston-null-transport#v1.0.2"
+    "winston-null-transport": "github:NCIOCPL/winston-null-transport#copilot/update-dependencies"
   }
 }
